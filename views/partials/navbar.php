@@ -12,9 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <!-- Logo -->
         <a class="navbar-brand fw-bold font-monospace text-warning fs-3"
            href="<?= url ?>?controller=home&action=index">
-
             <span class="text-white">LENAULT</span>
-
         </a>
 
         <!-- Botón responsive -->
@@ -25,9 +23,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 aria-controls="navbarNav"
                 aria-expanded="false"
                 aria-label="Toggle navigation">
-
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
@@ -58,13 +54,11 @@ if (session_status() === PHP_SESSION_NONE) {
 
             </ul>
 
-
             <!-- Menú derecho -->
             <ul class="navbar-nav ms-auto align-items-center">
 
                 <!-- Carrito -->
                 <li class="nav-item me-3">
-
                     <a class="nav-link btn btn-outline-warning px-3 py-1 position-relative text-warning border-warning"
                        href="<?= url ?>?controller=carrito&action=index">
 
@@ -74,60 +68,62 @@ if (session_status() === PHP_SESSION_NONE) {
                         <?php
                         $cart_count = 0;
 
-                        if (
-                            isset($_SESSION['carrito']) &&
-                            !empty($_SESSION['carrito'])
-                        ) {
+                        if (!empty($_SESSION['carrito'])) {
                             foreach ($_SESSION['carrito'] as $item) {
-
-                                $cart_count += (int) (
-                                    $item['cantidad'] ?? 0
-                                );
-
+                                $cart_count += (int) ($item['cantidad'] ?? 0);
                             }
                         }
 
                         if ($cart_count > 0):
                         ?>
-
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-
                                 <?= $cart_count; ?>
-
                             </span>
-
                         <?php endif; ?>
 
                     </a>
-
                 </li>
 
-
-                <!-- Usuario / My Lenault -->
+                <!-- Usuario autenticado -->
                 <?php if (isset($_SESSION['usuario_id'])): ?>
 
-                    <li class="nav-item">
+                    <?php if (($_SESSION['usuario_rol'] ?? '') === 'admin'): ?>
 
-                        <a class="nav-link btn btn-warning text-dark px-3 fw-bold border-0"
-                           href="<?= url ?>?controller=usuario&action=panel"
-                           style="background: #ffc107;">
+                        <!-- Administrador -->
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-warning text-dark px-3 fw-bold border-0"
+                               href="<?= url ?>?controller=admin&action=index"
+                               style="background: #ffc107;">
 
-                            <i class="fas fa-user-circle me-1"></i>
+                                <i class="fas fa-user-shield me-1"></i>
+                                Panel de administración
 
-                            <?= htmlspecialchars(
-                                $_SESSION['usuario_nombre'] ?? 'Usuario',
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ); ?>
+                            </a>
+                        </li>
 
-                        </a>
+                    <?php else: ?>
 
-                    </li>
+                        <!-- Usuario normal -->
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-warning text-dark px-3 fw-bold border-0"
+                               href="<?= url ?>?controller=usuario&action=panel"
+                               style="background: #ffc107;">
 
+                                <i class="fas fa-user-circle me-1"></i>
+
+                                <?= htmlspecialchars(
+                                    $_SESSION['usuario_nombre'] ?? 'Usuario',
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ); ?>
+
+                            </a>
+                        </li>
+
+                    <?php endif; ?>
 
                     <!-- Cerrar sesión -->
                     <li class="nav-item">
-
                         <a class="nav-link text-white"
                            href="<?= url ?>?controller=usuario&action=logout">
 
@@ -135,15 +131,12 @@ if (session_status() === PHP_SESSION_NONE) {
                             Cerrar sesión
 
                         </a>
-
                     </li>
 
                 <?php else: ?>
 
-
                     <!-- Usuario sin iniciar sesión -->
                     <li class="nav-item">
-
                         <a class="nav-link btn btn-warning text-dark px-3 fw-bold border-0"
                            href="<?= url ?>?controller=usuario&action=login"
                            style="background: #ffc107;">
@@ -152,17 +145,14 @@ if (session_status() === PHP_SESSION_NONE) {
                             My Lenault
 
                         </a>
-
                     </li>
 
                 <?php endif; ?>
 
             </ul>
-
         </div>
     </div>
 </nav>
-
 
 <!-- Font Awesome -->
 <link rel="stylesheet"
