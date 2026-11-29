@@ -24,6 +24,33 @@ class PedidoDAO
         return $pedidos;
     }
 
+    // Obtener los pedidos de un usuario concreto
+public static function getByUsuarioId(int $usuarioId): array
+{
+    $con = DataBase::connect();
+
+    $sql = "SELECT *
+            FROM pedidos
+            WHERE usuario_id = ?
+            ORDER BY fecha_pedido DESC";
+
+    $stmt = $con->prepare($sql);
+    $stmt->bind_param("i", $usuarioId);
+    $stmt->execute();
+
+    $resultado = $stmt->get_result();
+    $pedidos = [];
+
+    while ($fila = $resultado->fetch_object()) {
+        $pedidos[] = self::mapearPedido($fila);
+    }
+
+    $stmt->close();
+    $con->close();
+
+    return $pedidos;
+}
+
     public static function getById(int $id): ?Pedido
     {
         $con = DataBase::connect();
@@ -440,6 +467,30 @@ class PedidoDAO
         } finally {
             $con->close();
         }
+    }
+
+    public static function marcarComoPagado(int $pedidoId, int $usuarioId): bool{
+        $con = DataBase::connect();
+
+        $sql = "UPDATE pedidos
+                SET estado = 'pagado',
+                    estado_pago = 'pagado'
+                WHERE id = ?
+                AND usuario_id = ?
+                AND estado = 'pendiente'
+                AND estado_pago = 'pendiente'";
+
+        $stmt = $con->prepare($sql);
+        $stmt->bind_param("ii", $pedidoId, $usuarioId);
+
+        $stmt->execute();
+
+        $actualizado = $stmt->affected_rows === 1;
+
+        $stmt->close();
+        $con->close();
+
+        return $actualizado;
     }
 
     public static function update(Pedido $pedido): bool

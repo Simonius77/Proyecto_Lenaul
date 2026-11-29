@@ -2,6 +2,7 @@
 <?php
 
 include_once __DIR__ . '/../models/UsuarioDAO.php';
+include_once __DIR__ . '/../models/PedidoDAO.php';
 
 class usuarioController {
 
@@ -153,8 +154,11 @@ class usuarioController {
         }
 
         // Obtener los datos del usuario
-        $usuario = UsuarioDAO::getUsuarioByID($_SESSION['usuario_id']);
+        $usuario = UsuarioDAO::getUsuarioByID(
+            (int) $_SESSION['usuario_id']
+        );
 
+        // Comprobar que el usuario existe
         if (!$usuario) {
 
             $_SESSION = [];
@@ -164,6 +168,12 @@ class usuarioController {
             exit;
         }
 
+        // Obtener únicamente los pedidos del usuario conectado
+        $pedidos = PedidoDAO::getByUsuarioId(
+            (int) $_SESSION['usuario_id']
+        );
+
+        // Cargar el panel de usuario
         $view = __DIR__ . '/../views/usuario/panelUsuario.php';
         require __DIR__ . '/../views/main.php';
     }
@@ -202,4 +212,3 @@ class usuarioController {
 }
 
 ?>
-
