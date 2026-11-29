@@ -1,9 +1,9 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-// Inicializamos las variables si no estan definidas
+
+// Inicializamos las variables si no están definidas
 $itemsCarrito = $itemsCarrito ?? [];
 $subtotalProductos = $subtotalProductos ?? 0;
 $totalUnidades = $totalUnidades ?? 0;
@@ -20,7 +20,6 @@ $totalFinal = $totalFinal ?? 0;
 
     <!-- CABECERA -->
     <div class="text-center mb-5">
-
         <h1 class="fw-bold font-monospace text-dark mb-2">
             MI CARRITO
         </h1>
@@ -33,14 +32,11 @@ $totalFinal = $totalFinal ?? 0;
         <p class="text-muted mt-3 fs-5">
             Revisa tu pedido antes de continuar.
         </p>
-
     </div>
 
     <!-- MENSAJE DE ÉXITO -->
     <?php if (isset($_SESSION['success'])): ?>
-
         <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm">
-
             <i class="fas fa-check-circle me-2"></i>
 
             <?= htmlspecialchars(
@@ -56,16 +52,12 @@ $totalFinal = $totalFinal ?? 0;
                 class="btn-close"
                 data-bs-dismiss="alert">
             </button>
-
         </div>
-
     <?php endif; ?>
 
     <!-- MENSAJE DE ERROR -->
     <?php if (isset($_SESSION['error'])): ?>
-
         <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm">
-
             <i class="fas fa-exclamation-circle me-2"></i>
 
             <?= htmlspecialchars(
@@ -81,9 +73,7 @@ $totalFinal = $totalFinal ?? 0;
                 class="btn-close"
                 data-bs-dismiss="alert">
             </button>
-
         </div>
-
     <?php endif; ?>
 
 
@@ -91,7 +81,6 @@ $totalFinal = $totalFinal ?? 0;
 
         <!-- CARRITO VACÍO -->
         <div class="text-center py-5">
-
             <i class="fas fa-shopping-cart fa-4x text-muted mb-4"></i>
 
             <h3 class="fw-bold text-dark">
@@ -108,9 +97,7 @@ $totalFinal = $totalFinal ?? 0;
 
                 <i class="fas fa-utensils me-2"></i>
                 Ver nuestra carta
-
             </a>
-
         </div>
 
     <?php else: ?>
@@ -132,20 +119,17 @@ $totalFinal = $totalFinal ?? 0;
                                 <div class="col-md-7">
 
                                     <h5 class="fw-bold text-dark mb-2">
-
                                         <?= htmlspecialchars(
                                             $item['nombre'] ?? 'Producto',
                                             ENT_QUOTES,
                                             'UTF-8'
                                         ) ?>
-
                                     </h5>
 
                                     <!-- INGREDIENTES -->
                                     <?php if (!empty($item['ingredientes_nombres'])): ?>
 
                                         <p class="small text-muted mb-2">
-
                                             <strong>Ingredientes:</strong>
 
                                             <?= htmlspecialchars(
@@ -153,7 +137,6 @@ $totalFinal = $totalFinal ?? 0;
                                                 ENT_QUOTES,
                                                 'UTF-8'
                                             ) ?>
-
                                         </p>
 
                                     <?php endif; ?>
@@ -162,7 +145,6 @@ $totalFinal = $totalFinal ?? 0;
                                     <?php if (!empty($item['extras'])): ?>
 
                                         <div class="small text-muted mb-2">
-
                                             <strong>Extras:</strong>
 
                                             <?php foreach ($item['extras'] as $extra): ?>
@@ -189,13 +171,11 @@ $totalFinal = $totalFinal ?? 0;
                                                 <?php endif; ?>
 
                                             <?php endforeach; ?>
-
                                         </div>
 
                                     <?php endif; ?>
 
                                     <p class="small text-muted mb-0">
-
                                         Precio por unidad:
 
                                         <strong>
@@ -206,7 +186,6 @@ $totalFinal = $totalFinal ?? 0;
                                                 '.'
                                             ) ?> €
                                         </strong>
-
                                     </p>
 
                                 </div>
@@ -245,11 +224,9 @@ $totalFinal = $totalFinal ?? 0;
                                                 title="Actualizar cantidad">
 
                                                 <i class="fas fa-sync-alt"></i>
-
                                             </button>
 
                                         </div>
-
                                     </form>
 
                                 </div>
@@ -259,14 +236,12 @@ $totalFinal = $totalFinal ?? 0;
                                 <div class="col-md-2 text-md-end">
 
                                     <p class="fw-bold fs-5 text-dark mb-2">
-
                                         <?= number_format(
                                             (float) ($item['subtotal_linea'] ?? 0),
                                             2,
                                             ',',
                                             '.'
                                         ) ?> €
-
                                     </p>
 
                                     <form
@@ -285,7 +260,6 @@ $totalFinal = $totalFinal ?? 0;
 
                                             <i class="fas fa-trash-alt me-1"></i>
                                             Eliminar
-
                                         </button>
 
                                     </form>
@@ -293,9 +267,7 @@ $totalFinal = $totalFinal ?? 0;
                                 </div>
 
                             </div>
-
                         </div>
-
                     </div>
 
                 <?php endforeach; ?>
@@ -310,7 +282,6 @@ $totalFinal = $totalFinal ?? 0;
 
                         <i class="fas fa-arrow-left me-2"></i>
                         Seguir comprando
-
                     </a>
 
                     <form
@@ -324,7 +295,6 @@ $totalFinal = $totalFinal ?? 0;
 
                             <i class="fas fa-trash me-2"></i>
                             Vaciar carrito
-
                         </button>
 
                     </form>
@@ -384,10 +354,8 @@ $totalFinal = $totalFinal ?? 0;
                         <div class="border rounded-3 p-3 mb-3">
 
                             <label class="form-label fw-bold">
-
                                 <i class="fas fa-tag me-2 text-warning"></i>
                                 Código de descuento
-
                             </label>
 
                             <?php if (!empty($descuentoAplicado)): ?>
@@ -424,7 +392,6 @@ $totalFinal = $totalFinal ?? 0;
 
                                         <i class="fas fa-times me-1"></i>
                                         Quitar descuento
-
                                     </button>
 
                                 </form>
@@ -450,7 +417,6 @@ $totalFinal = $totalFinal ?? 0;
                                             class="btn btn-dark">
 
                                             Aplicar
-
                                         </button>
 
                                     </div>
@@ -547,14 +513,12 @@ $totalFinal = $totalFinal ?? 0;
                             </span>
 
                             <span class="fs-3 fw-bold text-success">
-
                                 <?= number_format(
                                     (float) $totalFinal,
                                     2,
                                     ',',
                                     '.'
                                 ) ?> €
-
                             </span>
 
                         </div>
@@ -563,30 +527,50 @@ $totalFinal = $totalFinal ?? 0;
                         <!-- FINALIZAR PEDIDO -->
                         <?php if (!empty($itemsCarrito)): ?>
 
-                            <form
-                                action="<?= url ?>?controller=pedido&action=confirmar"
-                                method="POST"
-                                onsubmit="return confirm('¿Quieres confirmar tu pedido?');"
-                            >
-                                <button
-                                    type="submit"
-                                    class="btn btn-warning fw-bold w-100 mt-4"
-                                >
-                                    <i class="fas fa-check-circle me-2"></i>
-                                    Finalizar pedido
-                                </button>
-                            </form>
+                            <?php if (isset($_SESSION['usuario_id'])): ?>
 
-                            <p class="text-muted small text-center mt-2 mb-0">
-                                Comprueba tus productos antes de confirmar el pedido.
-                            </p>
+                                <!-- USUARIO CON SESIÓN INICIADA -->
+                                <form
+                                    action="<?= url ?>?controller=pedido&action=confirmar"
+                                    method="POST"
+                                    onsubmit="return confirm('¿Quieres confirmar tu pedido?');">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-warning fw-bold w-100 mt-4">
+
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        Finalizar pedido
+                                    </button>
+
+                                </form>
+
+                                <p class="text-muted small text-center mt-2 mb-0">
+                                    Comprueba tus productos antes de confirmar el pedido.
+                                </p>
+
+                            <?php else: ?>
+
+                                <!-- USUARIO SIN SESIÓN INICIADA -->
+                                <a
+                                    href="<?= url ?>?controller=usuario&action=login"
+                                    class="btn btn-warning fw-bold w-100 mt-4">
+
+                                    <i class="fas fa-user me-2"></i>
+                                    Inicia sesión para confirmar
+
+                                </a>
+
+                                <p class="text-muted small text-center mt-2 mb-0">
+                                    Necesitas iniciar sesión para realizar tu pedido.
+                                </p>
+
+                            <?php endif; ?>
 
                         <?php endif; ?>
 
                     </div>
-
                 </div>
-
             </div>
 
         </div>

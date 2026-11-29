@@ -59,3 +59,5 @@ Tabla Categorias
  El sesion storage : guarda mientras este la sesion activa
  El local storage : guarda las preferencias en local y no se borra al cerrar la web.
 
+## Vista del panel de usuario o administracion segun perfil.
+    condiciones de las vistas en el navbar
