@@ -1,18 +1,16 @@
-
 /* =====================================================
    FUNCIONES GENERALES
 ===================================================== */
+
 console.log("VERSION NUEVA DE ADMINVIEW CARGADA");
 
 // Construir URL de las API.
-
 function crearApiUrl(controlador) {
     return new URL(
         `?controller=${encodeURIComponent(controlador)}&action=api`,
         window.location.origin + "/Proyecto_Lenaul/"
     ).toString();
 }
-
 
 // Procesar respuestas JSON.
 async function procesarRespuesta(respuesta) {
@@ -61,6 +59,39 @@ function crearCelda(valor) {
     const celda = document.createElement("td");
     celda.textContent = valor ?? "";
     return celda;
+}
+
+// Normalizar texto para que la búsqueda ignore mayúsculas y tildes.
+function normalizarTexto(texto) {
+    return String(texto ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+// Crear un campo de búsqueda encima de la tabla indicada.
+function crearFiltroNombre(idTabla, idFiltro, placeholder) {
+    const tabla = document.querySelector(idTabla);
+
+    if (!tabla) return null;
+
+    // Evitar crear el mismo filtro más de una vez.
+    const filtroExistente = document.querySelector(`#${idFiltro}`);
+    if (filtroExistente) return filtroExistente;
+
+    const contenedor = tabla.closest(".table-responsive") || tabla;
+    const filtro = document.createElement("input");
+
+    filtro.type = "search";
+    filtro.id = idFiltro;
+    filtro.className = "form-control mb-3";
+    filtro.placeholder = placeholder;
+    filtro.setAttribute("aria-label", placeholder);
+
+    contenedor.parentNode.insertBefore(filtro, contenedor);
+
+    return filtro;
 }
 
 
@@ -138,6 +169,7 @@ class Productos {
 
     constructor() {
         this.productos = [];
+        this.busqueda = "";
         this.apiUrl = crearApiUrl("producto");
     }
 
@@ -161,6 +193,22 @@ class Productos {
                 this.limpiarFormulario();
             });
 
+        }
+
+        // Crear filtro de productos.
+        const filtro = crearFiltroNombre(
+            "#tablaProductos",
+            "filtroNombreProductos",
+            "Buscar productos por nombre..."
+        );
+
+        if (filtro) {
+            filtro.value = this.busqueda;
+
+            filtro.addEventListener("input", () => {
+                this.busqueda = filtro.value;
+                this.mostrarProductos();
+            });
         }
 
         this.obtenerProductos();
@@ -221,7 +269,7 @@ class Productos {
             valor === "1";
     }
 
-    // Mostrar productos.
+    // Mostrar productos aplicando el filtro por nombre.
     mostrarProductos() {
 
         const tabla = document.querySelector("#tablaProductos");
@@ -230,10 +278,22 @@ class Productos {
 
         tabla.innerHTML = "";
 
-        if (this.productos.length === 0) {
+        const textoBusqueda = normalizarTexto(this.busqueda);
+
+        // Función de orden superior filter().
+        const productosFiltrados = this.productos.filter(producto =>
+            normalizarTexto(producto.nombre).includes(textoBusqueda)
+        );
+
+        if (productosFiltrados.length === 0) {
 
             const fila = document.createElement("tr");
-            const celda = crearCelda("No hay productos registrados.");
+
+            const mensaje = this.productos.length === 0
+                ? "No hay productos registrados."
+                : "No se han encontrado productos con ese nombre.";
+
+            const celda = crearCelda(mensaje);
 
             celda.colSpan = 9;
             fila.appendChild(celda);
@@ -242,7 +302,7 @@ class Productos {
             return;
         }
 
-        this.productos.forEach(producto => {
+        productosFiltrados.forEach(producto => {
 
             const fila = document.createElement("tr");
 
@@ -471,6 +531,7 @@ class Usuarios {
 
     constructor() {
         this.usuarios = [];
+        this.busqueda = "";
         this.apiUrl = crearApiUrl("usuario");
     }
 
@@ -494,6 +555,22 @@ class Usuarios {
                 this.limpiarFormulario();
             });
 
+        }
+
+        // Crear filtro de usuarios.
+        const filtro = crearFiltroNombre(
+            "#tablaUsuarios",
+            "filtroNombreUsuarios",
+            "Buscar usuarios por nombre..."
+        );
+
+        if (filtro) {
+            filtro.value = this.busqueda;
+
+            filtro.addEventListener("input", () => {
+                this.busqueda = filtro.value;
+                this.mostrarUsuarios();
+            });
         }
 
         this.obtenerUsuarios();
@@ -532,7 +609,7 @@ class Usuarios {
         }
     }
 
-    // Mostrar usuarios.
+    // Mostrar usuarios aplicando el filtro por nombre.
     mostrarUsuarios() {
 
         const tabla = document.querySelector("#tablaUsuarios");
@@ -541,10 +618,22 @@ class Usuarios {
 
         tabla.innerHTML = "";
 
-        if (this.usuarios.length === 0) {
+        const textoBusqueda = normalizarTexto(this.busqueda);
+
+        // Función de orden superior filter().
+        const usuariosFiltrados = this.usuarios.filter(usuario =>
+            normalizarTexto(usuario.nombre).includes(textoBusqueda)
+        );
+
+        if (usuariosFiltrados.length === 0) {
 
             const fila = document.createElement("tr");
-            const celda = crearCelda("No hay usuarios registrados.");
+
+            const mensaje = this.usuarios.length === 0
+                ? "No hay usuarios registrados."
+                : "No se han encontrado usuarios con ese nombre.";
+
+            const celda = crearCelda(mensaje);
 
             celda.colSpan = 9;
             fila.appendChild(celda);
@@ -553,7 +642,7 @@ class Usuarios {
             return;
         }
 
-        this.usuarios.forEach(usuario => {
+        usuariosFiltrados.forEach(usuario => {
 
             const fila = document.createElement("tr");
 
