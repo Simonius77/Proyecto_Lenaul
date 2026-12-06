@@ -9,6 +9,39 @@
         style="height: 400px; object-fit: cover;"
     >
 </div>
+<!-- Sección de pasos del pedido -->
+    <section class="seccion-pasos">
+
+        <div class="container-fluid">
+
+            <div class="row pasos-superiores">
+
+                <div class="col-12 col-md-3 paso">
+                    <h2>Selecciona tu bebida <span>›</span></h2>
+                </div>
+
+                <div class="col-12 col-md-3 paso">
+                    <h2>Selecciona los platos <span>›</span></h2>
+                </div>
+
+                <div class="col-12 col-md-3 paso">
+                    <h2>Selecciona el postre <span>›</span></h2>
+                </div>
+
+                <div class="col-12 col-md-3 paso">
+                    <h2>Confirma tu pedido <span>›</span></h2>
+                </div>
+
+            </div>
+
+            <div class="texto-inferior-pasos">
+                <h2>A disfrutar de tu comida tradicional china</h2>
+            </div>
+
+        </div>
+
+    </section>
+
 
 <section class="container">
 
@@ -18,6 +51,8 @@
             <hr class="w-25 mx-auto">
         </div>
     </div>
+
+    
 
     <!-- Grid de Productos -->
     <div class="row g-0">

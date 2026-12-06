@@ -425,3 +425,79 @@ nav ul {
         padding: 18px !important;
     }
 }
+
+/* SECCIÓN DE PASOS DEL PEDIDO */
+
+.seccion-pasos {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 45px 0 35px;
+    width: 100%;
+}
+
+.pasos-superiores {
+    align-items: flex-start;
+}
+
+.paso {
+    padding: 10px 25px;
+}
+
+.paso h2 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #000000;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.paso span {
+    font-size: 35px;
+    font-weight: 400;
+    margin-left: 8px;
+}
+
+.texto-inferior-pasos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    margin-top: 85px;
+}
+
+.texto-inferior-pasos h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #000000;
+    margin: 0;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .seccion-pasos {
+        padding: 30px 15px;
+    }
+
+    .paso {
+        padding: 12px 15px;
+    }
+
+    .paso h2 {
+        font-size: 23px;
+    }
+
+    .texto-inferior-pasos {
+        margin-top: 40px;
+    }
+
+    .texto-inferior-pasos h2 {
+        font-size: 23px;
+    }
+
+}
