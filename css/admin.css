@@ -183,6 +183,16 @@ button:active {
     transform: scale(0.98);
 }
 
+.btn .btn-success {
+    background-color: #0E8FF2;
+    color: #fff;
+}
+
+.btn .btn-success:hover {
+    background-color: #0875D1;
+    color: #fff;
+}
+
 
 /* =====================================
    TABLA DE PRODUCTOS

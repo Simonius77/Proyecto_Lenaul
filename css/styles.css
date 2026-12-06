@@ -409,6 +409,16 @@ nav ul {
     color: #fff;
 }
 
+.btn-success {
+    background-color: #0E8FF2;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #0875D1;
+    color: #fff;
+}
+
 .resumen-carrito .text-success {
     color: #198754 !important;
 }
