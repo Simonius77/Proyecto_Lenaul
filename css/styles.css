@@ -249,7 +249,7 @@ nav ul {
 /* Botones de la carta */
 
 .producto-card .btn-warning {
-    background-color: #d6a83e;
+    background-color: #fce702;
     border: none;
     color: #fff;
     border-radius: 8px;
@@ -258,7 +258,7 @@ nav ul {
 }
 
 .producto-card .btn-warning:hover {
-    background-color: #b88a25;
+    background-color: #fffc12;
     color: #fff;
 }
 
