@@ -611,3 +611,22 @@ $totalFinal = $totalFinal ?? 0;
     }
 
 </style>
+
+<!-- LOCAL STORAGE -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Recuperar el carrito de PHP
+    const carritoPHP = <?= json_encode(
+        $_SESSION['carrito'] ?? [],
+        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+    ) ?>;
+
+    // Guardar una copia en localStorage
+    localStorage.setItem(
+        'carritoLenault',
+        JSON.stringify(carritoPHP)
+    );
+
+});
+</script>
