@@ -63,3 +63,16 @@ Tabla Categorias
 
 ## Vista del panel de usuario o administracion segun perfil.
     condiciones de las vistas en el navbar
+
+## INFINITYFREE
+    ## URL publica.
+    www.lenault.wuaze.com
+
+    ## Notas.
+    He tenido que corregir casi todas las rutas de los Controllers y cambiar las primeras letras   de los nombres a mayuscula por la configuracion del servidor.
+
+    ## BASE DE DATOS
+        Crear una en el servidor y exportar la del docker y configurar el config/dataBase.php con las credenciales de la base de datos creada en el servidor.
+
+            multiples fallos y seguimos corrigiendo.
+
