@@ -1,4 +1,3 @@
-
 <?php
 
 include_once __DIR__ . '/../models/UsuarioDAO.php';
@@ -207,6 +206,91 @@ class usuarioController {
 
         // Volver al Home
         header('Location: ' . url . '?controller=home&action=index');
+        exit;
+    }
+
+    // API para administrar usuarios desde el panel de administración
+    public function api() {
+
+        $this->iniciarSesion();
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        // Comprobar que el usuario ha iniciado sesión y es administrador
+        if (
+            empty($_SESSION['usuario_id']) ||
+            ($_SESSION['usuario_rol'] ?? '') !== 'admin'
+        ) {
+
+            http_response_code(403);
+
+            echo json_encode([
+                'success' => false,
+                'mensaje' => 'No tienes permiso para acceder a esta API.'
+            ], JSON_UNESCAPED_UNICODE);
+
+            exit;
+        }
+
+        $funcion = $_GET['funcion'] ?? '';
+
+        try {
+
+            switch ($funcion) {
+
+                // Obtener todos los usuarios
+                case 'todos':
+
+                    // Utilizar el método que existe en UsuarioDAO
+                    $usuarios = UsuarioDAO::getUsuarios();
+
+                    $resultado = [];
+
+                    foreach ($usuarios as $usuario) {
+
+                        $resultado[] = [
+                            'id' => $usuario->getId(),
+                            'nombre' => $usuario->getNombre(),
+                            'email' => $usuario->getEmail(),
+                            'telefono' => $usuario->getTelefono(),
+                            'direccion' => $usuario->getDireccion(),
+                            'fecha_nacimiento' => $usuario->getFecha_nacimiento(),
+                            'rol' => $usuario->getRol(),
+                            'fecha_registro' => $usuario->getFecha_registro()
+                        ];
+                    }
+
+                    echo json_encode([
+                        'success' => true,
+                        'usuarios' => $resultado
+                    ], JSON_UNESCAPED_UNICODE);
+
+                    break;
+
+                default:
+
+                    http_response_code(400);
+
+                    echo json_encode([
+                        'success' => false,
+                        'mensaje' => 'Función no válida.'
+                    ], JSON_UNESCAPED_UNICODE);
+
+                    break;
+            }
+
+        } catch (Throwable $e) {
+
+            error_log('Error en API de usuarios: ' . $e->getMessage());
+
+            http_response_code(500);
+
+            echo json_encode([
+                'success' => false,
+                'mensaje' => 'Error al obtener los usuarios.'
+            ], JSON_UNESCAPED_UNICODE);
+        }
+
         exit;
     }
 }

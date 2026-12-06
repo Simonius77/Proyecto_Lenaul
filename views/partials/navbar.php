@@ -10,9 +10,13 @@ if (session_status() === PHP_SESSION_NONE) {
     <div class="container">
 
         <!-- Logo -->
-        <a class="navbar-brand fw-bold font-monospace text-warning fs-3"
+        <a class="navbar-brand d-flex align-items-center"
            href="<?= url ?>?controller=home&action=index">
-            <span class="text-white">LENAULT</span>
+
+            <img src="<?= url ?>Imagenes/icon/Logo_lenault_negro.svg"
+                 alt="Lenault"
+                 style="height: 55px; width: auto;">
+
         </a>
 
         <!-- Botón responsive -->
