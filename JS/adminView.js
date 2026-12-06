@@ -1,6 +1,7 @@
-/* =====================================================
+
+/*
    FUNCIONES GENERALES
-===================================================== */
+*/
 
 console.log("VERSION NUEVA DE ADMINVIEW CARGADA");
 
@@ -61,7 +62,7 @@ function crearCelda(valor) {
     return celda;
 }
 
-// Normalizar texto para que la búsqueda ignore mayúsculas y tildes.
+// Normalizar texto para ignorar mayúsculas y tildes.
 function normalizarTexto(texto) {
     return String(texto ?? "")
         .normalize("NFD")
@@ -70,14 +71,14 @@ function normalizarTexto(texto) {
         .trim();
 }
 
-// Crear un campo de búsqueda encima de la tabla indicada.
+// Crear un campo de búsqueda.
 function crearFiltroNombre(idTabla, idFiltro, placeholder) {
     const tabla = document.querySelector(idTabla);
 
     if (!tabla) return null;
 
-    // Evitar crear el mismo filtro más de una vez.
     const filtroExistente = document.querySelector(`#${idFiltro}`);
+
     if (filtroExistente) return filtroExistente;
 
     const contenedor = tabla.closest(".table-responsive") || tabla;
@@ -95,9 +96,9 @@ function crearFiltroNombre(idTabla, idFiltro, placeholder) {
 }
 
 
-/* =====================================================
+/*
    ADMINISTRACIÓN DE VISTAS
-===================================================== */
+*/
 
 class AdministrarVistas {
 
@@ -115,7 +116,6 @@ class AdministrarVistas {
         this.enlaces = document.querySelectorAll("[data-menu]");
         this.secciones = document.querySelectorAll("section[data-view]");
 
-        // Eventos de navegación.
         this.enlaces.forEach(enlace => {
 
             enlace.addEventListener("click", () => {
@@ -128,10 +128,8 @@ class AdministrarVistas {
 
         });
 
-        // Mostrar inicio.
         this.mostrarVista();
 
-        // Inicializar CRUD.
         this.productos.inicializar();
         this.usuarios.inicializar();
     }
@@ -161,15 +159,18 @@ class AdministrarVistas {
 }
 
 
-/* =====================================================
+/*
    GESTIÓN DE PRODUCTOS
-===================================================== */
+*/
 
 class Productos {
 
     constructor() {
         this.productos = [];
-        this.busqueda = "";
+
+        // Recuperar búsqueda guardada.
+        this.busqueda = sessionStorage.getItem("busquedaProductos") || "";
+
         this.apiUrl = crearApiUrl("producto");
     }
 
@@ -195,7 +196,6 @@ class Productos {
 
         }
 
-        // Crear filtro de productos.
         const filtro = crearFiltroNombre(
             "#tablaProductos",
             "filtroNombreProductos",
@@ -203,18 +203,29 @@ class Productos {
         );
 
         if (filtro) {
+
+            // Recuperar el texto guardado.
             filtro.value = this.busqueda;
 
             filtro.addEventListener("input", () => {
+
                 this.busqueda = filtro.value;
+
+                //SESION STORAGE
+                // Guardar búsqueda en sessionStorage.
+                sessionStorage.setItem(
+                    "busquedaProductos",
+                    this.busqueda
+                );
+
                 this.mostrarProductos();
+
             });
         }
 
         this.obtenerProductos();
     }
 
-    // Obtener productos.
     async obtenerProductos() {
 
         try {
@@ -225,6 +236,7 @@ class Productos {
 
             this.productos = datos.productos || [];
 
+            // Aplicar automáticamente el filtro recuperado.
             this.mostrarProductos();
 
         } catch (error) {
@@ -247,7 +259,6 @@ class Productos {
         }
     }
 
-    // Nombre de categoría.
     obtenerNombreCategoria(id) {
 
         const categorias = {
@@ -261,7 +272,6 @@ class Productos {
         return categorias[id] || "Desconocida";
     }
 
-    // Comprobar estado activo.
     esActivo(valor) {
 
         return valor === true ||
@@ -269,7 +279,6 @@ class Productos {
             valor === "1";
     }
 
-    // Mostrar productos aplicando el filtro por nombre.
     mostrarProductos() {
 
         const tabla = document.querySelector("#tablaProductos");
@@ -280,7 +289,7 @@ class Productos {
 
         const textoBusqueda = normalizarTexto(this.busqueda);
 
-        // Función de orden superior filter().
+        // Filtrar productos por nombre.
         const productosFiltrados = this.productos.filter(producto =>
             normalizarTexto(producto.nombre).includes(textoBusqueda)
         );
@@ -323,7 +332,6 @@ class Productos {
 
             const acciones = document.createElement("td");
 
-            // Editar.
             const botonEditar = document.createElement("button");
 
             botonEditar.type = "button";
@@ -334,7 +342,6 @@ class Productos {
                 this.editarProducto(producto.id);
             });
 
-            // Eliminar.
             const botonEliminar = document.createElement("button");
 
             botonEliminar.type = "button";
@@ -353,7 +360,6 @@ class Productos {
         });
     }
 
-    // Guardar producto.
     async guardarProducto(e) {
 
         e.preventDefault();
@@ -416,7 +422,6 @@ class Productos {
         }
     }
 
-    // Editar producto.
     editarProducto(id) {
 
         const producto = this.productos.find(
@@ -456,7 +461,6 @@ class Productos {
 
         document.querySelector("#botonCancelarEdicion").hidden = false;
 
-        // Cambiar a la sección productos.
         const enlaceProductos = document.querySelector(
             '[data-menu="productos"]'
         );
@@ -471,7 +475,6 @@ class Productos {
         });
     }
 
-    // Limpiar formulario.
     limpiarFormulario() {
 
         const formulario = document.querySelector("#formularioProducto");
@@ -493,7 +496,6 @@ class Productos {
         document.querySelector("#activoProducto").checked = true;
     }
 
-    // Eliminar producto.
     async eliminarProducto(id) {
 
         if (!confirm("¿Seguro que quieres eliminar este producto?")) {
@@ -523,15 +525,18 @@ class Productos {
 }
 
 
-/* =====================================================
+/*
    GESTIÓN DE USUARIOS
-===================================================== */
+*/
 
 class Usuarios {
 
     constructor() {
         this.usuarios = [];
-        this.busqueda = "";
+
+        // Recuperar búsqueda guardada.
+        this.busqueda = sessionStorage.getItem("busquedaUsuarios") || "";
+
         this.apiUrl = crearApiUrl("usuario");
     }
 
@@ -557,7 +562,6 @@ class Usuarios {
 
         }
 
-        // Crear filtro de usuarios.
         const filtro = crearFiltroNombre(
             "#tablaUsuarios",
             "filtroNombreUsuarios",
@@ -565,18 +569,28 @@ class Usuarios {
         );
 
         if (filtro) {
+
+            // Recuperar el texto guardado.
             filtro.value = this.busqueda;
 
             filtro.addEventListener("input", () => {
+
                 this.busqueda = filtro.value;
+
+                // Guardar búsqueda en sessionStorage.
+                sessionStorage.setItem(
+                    "busquedaUsuarios",
+                    this.busqueda
+                );
+
                 this.mostrarUsuarios();
+
             });
         }
 
         this.obtenerUsuarios();
     }
 
-    // Obtener usuarios.
     async obtenerUsuarios() {
 
         try {
@@ -587,6 +601,7 @@ class Usuarios {
 
             this.usuarios = datos.usuarios || [];
 
+            // Aplicar automáticamente el filtro recuperado.
             this.mostrarUsuarios();
 
         } catch (error) {
@@ -609,7 +624,6 @@ class Usuarios {
         }
     }
 
-    // Mostrar usuarios aplicando el filtro por nombre.
     mostrarUsuarios() {
 
         const tabla = document.querySelector("#tablaUsuarios");
@@ -620,7 +634,7 @@ class Usuarios {
 
         const textoBusqueda = normalizarTexto(this.busqueda);
 
-        // Función de orden superior filter().
+        // Filtrar usuarios por nombre.
         const usuariosFiltrados = this.usuarios.filter(usuario =>
             normalizarTexto(usuario.nombre).includes(textoBusqueda)
         );
@@ -663,7 +677,6 @@ class Usuarios {
 
             const acciones = document.createElement("td");
 
-            // Editar.
             const botonEditar = document.createElement("button");
 
             botonEditar.type = "button";
@@ -674,7 +687,6 @@ class Usuarios {
                 this.editarUsuario(usuario.id);
             });
 
-            // Eliminar.
             const botonEliminar = document.createElement("button");
 
             botonEliminar.type = "button";
@@ -685,7 +697,6 @@ class Usuarios {
                 this.eliminarUsuario(usuario.id);
             });
 
-            // Selector de rol.
             const selectorRol = document.createElement("select");
 
             selectorRol.className = "form-select form-select-sm mt-2";
@@ -702,7 +713,6 @@ class Usuarios {
 
             });
 
-            // Cambiar rol.
             const botonRol = document.createElement("button");
 
             botonRol.type = "button";
@@ -726,7 +736,6 @@ class Usuarios {
         });
     }
 
-    // Guardar usuario.
     async guardarUsuario(e) {
 
         e.preventDefault();
@@ -795,7 +804,6 @@ class Usuarios {
         }
     }
 
-    // Editar usuario.
     editarUsuario(id) {
 
         const usuario = this.usuarios.find(
@@ -837,7 +845,6 @@ class Usuarios {
 
         document.querySelector("#botonCancelarUsuario").hidden = false;
 
-        // Mostrar sección usuarios.
         const enlaceUsuarios = document.querySelector(
             '[data-menu="usuarios"]'
         );
@@ -852,7 +859,6 @@ class Usuarios {
         });
     }
 
-    // Limpiar formulario.
     limpiarFormulario() {
 
         const formulario = document.querySelector("#formularioUsuario");
@@ -874,7 +880,6 @@ class Usuarios {
         document.querySelector("#rolUsuario").value = "usuario";
     }
 
-    // Eliminar usuario.
     async eliminarUsuario(id) {
 
         if (!confirm("¿Seguro que quieres eliminar este usuario?")) {
@@ -901,7 +906,6 @@ class Usuarios {
         }
     }
 
-    // Cambiar rol.
     async cambiarRol(id, rol) {
 
         if (!["usuario", "admin"].includes(rol)) {
@@ -939,9 +943,9 @@ class Usuarios {
 }
 
 
-/* =====================================================
+/*
    INICIALIZAR ADMINISTRADOR
-===================================================== */
+*/
 
 document.addEventListener("DOMContentLoaded", () => {
 

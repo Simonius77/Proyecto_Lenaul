@@ -55,9 +55,11 @@ Tabla Categorias
 
 
 ## sesion storage y local storage
- se necesita utilizar como minimo 3 veces 
+ se necesita utilizar como minimo 2 veces 
  El sesion storage : guarda mientras este la sesion activa
  El local storage : guarda las preferencias en local y no se borra al cerrar la web.
+ LocalStorage: guarda el carrito.
+ SesionStorage: Guarda los filtros del panel de admin.
 
 ## Vista del panel de usuario o administracion segun perfil.
     condiciones de las vistas en el navbar
