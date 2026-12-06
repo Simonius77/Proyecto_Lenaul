@@ -109,6 +109,7 @@ class AdministrarVistas {
 
         this.productos = new Productos();
         this.usuarios = new Usuarios();
+        this.pedidos = new Pedidos();
     }
 
     inicializar() {
@@ -132,6 +133,7 @@ class AdministrarVistas {
 
         this.productos.inicializar();
         this.usuarios.inicializar();
+        this.pedidos.inicializar();
     }
 
     mostrarVista() {
@@ -941,6 +943,115 @@ class Usuarios {
     }
 
 }
+
+/*
+   GESTIÓN DE PEDIDOS
+*/
+
+class Pedidos {
+
+    constructor() {
+        this.pedidos = [];
+        this.apiUrl = crearApiUrl("pedido");
+    }
+
+    inicializar() {
+        this.obtenerPedidos();
+    }
+
+    // Obtener todos los pedidos.
+    async obtenerPedidos() {
+
+        try {
+
+            const datos = await realizarPeticion(
+                `${this.apiUrl}&funcion=todos`
+            );
+
+            this.pedidos = datos.pedidos || [];
+
+            this.mostrarPedidos();
+
+        } catch (error) {
+
+            console.error("Error al cargar pedidos:", error);
+
+            const tabla = document.querySelector("#tablaPedidos");
+
+            if (tabla) {
+                tabla.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-danger">
+                            No se pudieron cargar los pedidos.
+                            ${error.message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+    }
+
+    // Mostrar los pedidos en la tabla.
+    mostrarPedidos() {
+
+        const tabla = document.querySelector("#tablaPedidos");
+
+        if (!tabla) return;
+
+        tabla.innerHTML = "";
+
+        if (this.pedidos.length === 0) {
+
+            const fila = document.createElement("tr");
+            const celda = crearCelda("Todavía no hay pedidos registrados.");
+
+            celda.colSpan = 6;
+
+            fila.appendChild(celda);
+            tabla.appendChild(fila);
+
+            return;
+        }
+
+        this.pedidos.forEach(pedido => {
+
+            const fila = document.createElement("tr");
+
+            const valores = [
+                pedido.id,
+                pedido.usuario_id,
+                pedido.fecha_pedido,
+                `${Number(pedido.total).toFixed(2)} €`,
+                pedido.estado
+            ];
+
+            valores.forEach(valor => {
+                fila.appendChild(crearCelda(valor));
+            });
+
+            // Columna de información del pago.
+            const acciones = document.createElement("td");
+
+            const estadoPago = document.createElement("span");
+
+            estadoPago.textContent =
+                `Pago: ${pedido.estado_pago || "Sin información"}`;
+
+            estadoPago.className =
+                pedido.estado_pago === "pagado"
+                    ? "badge bg-success"
+                    : "badge bg-warning text-dark";
+
+            acciones.appendChild(estadoPago);
+
+            fila.appendChild(acciones);
+
+            tabla.appendChild(fila);
+
+        });
+    }
+}
+
 
 
 /*

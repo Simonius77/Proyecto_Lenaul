@@ -553,10 +553,7 @@ if (!isset($_SESSION['usuario_rol']) || $_SESSION['usuario_rol'] !== 'admin') {
 
                     </div>
 
-                    <p class="text-muted mt-3">
-                        La gestión de pedidos necesita su controlador y sus
-                        operaciones API conectadas a la base de datos.
-                    </p>
+                    
 
                 </div>
 

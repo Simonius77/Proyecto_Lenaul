@@ -211,4 +211,85 @@ class pedidoController
         header('Location: ' . url . '?controller=usuario&action=panel');
         exit;
     }
+
+
+    // API para que el administrador pueda consultar todos los pedidos.
+    public function api()
+    {
+        $this->iniciarSesion();
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        // Comprobar que el usuario es administrador.
+        if (
+            !isset($_SESSION['usuario_rol']) ||
+            $_SESSION['usuario_rol'] !== 'admin'
+        ) {
+            http_response_code(403);
+
+            echo json_encode([
+                'success' => false,
+                'mensaje' => 'No tienes permisos para consultar los pedidos.'
+            ]);
+
+            exit;
+        }
+
+        $funcion = $_GET['funcion'] ?? '';
+
+        try {
+
+            if ($funcion === 'todos') {
+
+                $pedidos = PedidoDAO::getAll();
+                $resultado = [];
+
+                foreach ($pedidos as $pedido) {
+
+                    $resultado[] = [
+                        'id' => $pedido->getId(),
+                        'usuario_id' => $pedido->getUsuario_id(),
+                        'fecha_pedido' => $pedido->getFecha_pedido(),
+                        'subtotal' => $pedido->getSubtotal(),
+                        'descuento' => $pedido->getDescuento(),
+                        'iva' => $pedido->getIva(),
+                        'total' => $pedido->getTotal(),
+                        'estado' => $pedido->getEstado(),
+                        'metodo_pago' => $pedido->getMetodo_pago(),
+                        'estado_pago' => $pedido->getEstado_pago()
+                    ];
+                }
+
+                echo json_encode([
+                    'success' => true,
+                    'pedidos' => $resultado
+                ]);
+
+                exit;
+            }
+
+            http_response_code(400);
+
+            echo json_encode([
+                'success' => false,
+                'mensaje' => 'La operación solicitada no existe.'
+            ]);
+
+            exit;
+
+        } catch (Throwable $e) {
+
+            error_log('Error en API de pedidos: ' . $e->getMessage());
+
+            http_response_code(500);
+
+            echo json_encode([
+                'success' => false,
+                'mensaje' => 'No se pudieron cargar los pedidos.'
+            ]);
+
+            exit;
+        }
+    }
+
 }
