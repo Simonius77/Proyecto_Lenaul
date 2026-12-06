@@ -131,3 +131,86 @@
     </div>
 
 </section>
+<!-- SECCIÓN INFORMACIÓN COMIDA CHINA -->
+<section class="seccion-info-china">
+
+    <div class="container-fluid">
+
+        <div class="row seccion-info-contenido">
+
+            <!-- COLUMNA 1 -->
+            <div class="columna-info">
+                <h4>Nuestra gastronomía</h4>
+                <p>Descubre la auténtica comida china</p>
+                <p>Tradición culinaria oriental</p>
+                <p>Sabores únicos y especiales</p>
+                <p>Recetas llenas de historia</p>
+                <p>Ingredientes seleccionados</p>
+                <p>Elaboraciones tradicionales</p>
+                <p>Una experiencia para disfrutar</p>
+            </div>
+
+            <!-- COLUMNA 2 -->
+            <div class="columna-info">
+                <h4>Nuestra cocina</h4>
+                <p>Platos preparados al momento</p>
+                <p>Ingredientes frescos y naturales</p>
+                <p>El equilibrio de los sabores</p>
+                <p>La esencia de la cocina oriental</p>
+                <p>Calidad en cada elaboración</p>
+                <p>Pasión por nuestra gastronomía</p>
+                <p>Tradición en cada receta</p>
+            </div>
+
+            <!-- COLUMNA 3 -->
+            <div class="columna-info">
+                <h4>Nuestras especialidades</h4>
+                <p>Arroces tradicionales</p>
+                <p>Tallarines orientales</p>
+                <p>Carnes con sabores asiáticos</p>
+                <p>Verduras frescas salteadas</p>
+                <p>Entrantes para compartir</p>
+                <p>Postres deliciosos</p>
+                <p>Una carta para todos los gustos</p>
+            </div>
+
+            <!-- COLUMNA 4 -->
+            <div class="columna-info">
+                <h4>Haz tu pedido</h4>
+                <p>Explora nuestra carta</p>
+                <p>Selecciona tus platos favoritos</p>
+                <p>Elige tu bebida preferida</p>
+                <p>Añade un delicioso postre</p>
+                <p>Confirma tu pedido fácilmente</p>
+                <p>Preparamos tu comida con cariño</p>
+                <p>¡Disfruta de nuestra cocina!</p>
+            </div>
+
+            <!-- COLUMNA 5 -->
+            <div class="columna-info columna-redes">
+                <h4>Síguenos</h4>
+
+                <div class="iconos-redes">
+
+                    <a href="#" target="_blank" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="X">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                </div>
+
+                <p>Síguenos en nuestras redes sociales y descubre nuestras novedades.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
